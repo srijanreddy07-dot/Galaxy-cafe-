@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Lumina — An Extraordinary Culinary Journey. Fine dining redefined through cinematic ambience and artful gastronomy." />
+  <title>Lumina · Fine Dining Experience</title>
+
+  <!-- Fonts: elegant serif + refined sans-serif -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+  <!-- ============================ -->
+  <!-- PRELOADER                    -->
+  <!-- ============================ -->
+  <div class="preloader" id="preloader">
+    <div class="preloader__inner">
+      <span class="preloader__mark">L</span>
+      <div class="preloader__bar"><span class="preloader__fill" id="preloaderFill"></span></div>
+      <span class="preloader__count" id="preloaderCount">0</span>
+    </div>
+  </div>
+
+  <!-- ============================ -->
+  <!-- CUSTOM CURSOR                -->
+  <!-- ============================ -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+
+  <!-- ============================ -->
+  <!-- GLOBAL WebGL FLUID CANVAS    -->
+  <!-- Sits behind everything, reacts to the mouse site-wide -->
+  <!-- ============================ -->
+  <canvas id="fluid" class="fluid-canvas"></canvas>
+
+  <!-- ============================ -->
+  <!-- NAVIGATION                   -->
+  <!-- ============================ -->
+  <header class="nav" id="nav">
+    <a href="#home" class="nav__logo" data-cursor="hover">
+      Lumina<span class="nav__logo-dot">.</span>
+    </a>
+
+    <nav class="nav__links" id="navLinks">
+      <a href="#home"         data-cursor="hover">Home</a>
+      <a href="#about"        data-cursor="hover">About</a>
+      <a href="#menu"         data-cursor="hover">Menu</a>
+      <a href="#experiences"  data-cursor="hover">Experiences</a>
+      <a href="#reservations" data-cursor="hover">Reservations</a>
+      <a href="#contact"      data-cursor="hover">Contact</a>
+    </nav>
+
+    <a href="#reservations" class="nav__cta" data-cursor="hover">Reserve a Table</a>
+
+    <button class="nav__burger" id="navBurger" aria-label="Toggle menu">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <main id="smooth-content">
+
+    <!-- ============================ -->
+    <!-- HERO                         -->
+    <!-- ============================ -->
+    <section class="hero" id="home">
+      <div class="hero__bg" data-speed="0.85">
+        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=2070&auto=format&fit=crop"
+             alt="Lumina dining ambience" />
+        <div class="hero__veil"></div>
+      </div>
+
+      <div class="hero__content">
+        <p class="hero__eyebrow reveal-line"><span>Est. MMXXIV · Fine Dining</span></p>
+        <h1 class="hero__title">
+          <span class="line"><span>An Extraordinary</span></span>
+          <span class="line"><span><em>Culinary</em> Journey</span></span>
+        </h1>
+        <p class="hero__sub reveal-line"><span>Where light, flavour, and artistry dissolve into a single, unforgettable evening.</span></p>
+        <div class="hero__actions">
+          <a href="#menu" class="btn btn--gold" data-cursor="hover"><span>Explore the Menu</span></a>
+          <a href="#reservations" class="btn btn--ghost" data-cursor="hover"><span>Reserve a Table</span></a>
+        </div>
+      </div>
+
+      <div class="hero__scroll">
+        <span>Scroll</span>
+        <span class="hero__scroll-line"></span>
+      </div>
+
+      <div class="hero__marquee" aria-hidden="true">
+        <div class="marquee__track">
+          <span>Seasonal Tasting&nbsp;·&nbsp;Chef's Table&nbsp;·&nbsp;Rare Vintages&nbsp;·&nbsp;Private Dining&nbsp;·&nbsp;</span>
+          <span>Seasonal Tasting&nbsp;·&nbsp;Chef's Table&nbsp;·&nbsp;Rare Vintages&nbsp;·&nbsp;Private Dining&nbsp;·&nbsp;</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ -->
+    <!-- OUR STORY / ABOUT            -->
+    <!-- ============================ -->
+    <section class="story" id="about">
+      <div class="story__grid">
+        <div class="story__media" data-cursor="view">
+          <div class="story__media-inner" data-speed="1.08">
+            <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?q=80&w=1974&auto=format&fit=crop"
+                 alt="The Lumina chef plating a dish" />
+          </div>
+        </div>
+
+        <div class="story__text">
+          <p class="section__eyebrow reveal"><span>Our Story</span></p>
+          <h2 class="section__title reveal-stagger">
+            A devotion to the <em>fleeting</em> perfect moment.
+          </h2>
+          <p class="story__lead reveal"><span>
+            Lumina was born from a simple belief — that a meal can be a piece of theatre.
+            Every plate is composed like a score, every flavour a note, every evening a
+            performance that exists once and never again.
+          </span></p>
+          <p class="story__body reveal"><span>
+            Our kitchen draws from the season's quietest gifts and the world's rarest
+            larders, guided by Chef Aurélien Voss, whose obsession with light, texture, and
+            temperature has earned Lumina its place among the city's most coveted tables.
+          </span></p>
+
+          <div class="story__stats">
+            <div class="stat reveal"><span class="stat__num" data-count="14">0</span><span class="stat__label">Course Tasting</span></div>
+            <div class="stat reveal"><span class="stat__num" data-count="3">0</span><span class="stat__label">Michelin Stars</span></div>
+            <div class="stat reveal"><span class="stat__num" data-count="900">0</span><span class="stat__label">Vintages Cellared</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ -->
+    <!-- SIGNATURE MENU               -->
+    <!-- ============================ -->
+    <section class="menu" id="menu">
+      <div class="menu__head">
+        <p class="section__eyebrow reveal"><span>Signature Menu</span></p>
+        <h2 class="section__title reveal-stagger">Composed to be <em>remembered</em>.</h2>
+      </div>
+
+      <div class="menu__grid">
+        <!-- Card -->
+        <article class="dish" data-cursor="view">
+          <div class="dish__img">
+            <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=1980&auto=format&fit=crop" alt="Heirloom garden" />
+          </div>
+          <div class="dish__body">
+            <span class="dish__index">01</span>
+            <h3 class="dish__name">The Garden, at Dusk</h3>
+            <p class="dish__desc">Heirloom vegetables, smoked crème fraîche, charred herb oil.</p>
+            <span class="dish__price">£48</span>
+          </div>
+        </article>
+
+        <article class="dish" data-cursor="view">
+          <div class="dish__img">
+            <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=2070&auto=format&fit=crop" alt="Seared fillet" />
+          </div>
+          <div class="dish__body">
+            <span class="dish__index">02</span>
+            <h3 class="dish__name">Fire &amp; Marrow</h3>
+            <p class="dish__desc">Dry-aged beef, bone marrow jus, burnt onion, black truffle.</p>
+            <span class="dish__price">£72</span>
+          </div>
+        </article>
+
+        <article class="dish" data-cursor="view">
+          <div class="dish__img">
+            <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?q=80&w=2065&auto=format&fit=crop" alt="Fresh catch" />
+          </div>
+          <div class="dish__body">
+            <span class="dish__index">03</span>
+            <h3 class="dish__name">Tide &amp; Citrus</h3>
+            <p class="dish__desc">Line-caught turbot, brown butter, preserved lemon, sea herbs.</p>
+            <span class="dish__price">£64</span>
+          </div>
+        </article>
+
+        <article class="dish" data-cursor="view">
+          <div class="dish__img">
+            <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?q=80&w=2064&auto=format&fit=crop" alt="Dessert" />
+          </div>
+          <div class="dish__body">
+            <span class="dish__index">04</span>
+            <h3 class="dish__name">Gold &amp; Ember</h3>
+            <p class="dish__desc">Valrhona cremeux, salted caramel, gilded honeycomb.</p>
+            <span class="dish__price">£36</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="menu__foot reveal">
+        <a href="#reservations" class="btn btn--gold" data-cursor="hover"><span>View Full Tasting Menu</span></a>
+      </div>
+    </section>
+
+    <!-- ============================ -->
+    <!-- EXPERIENCES                  -->
+    <!-- ============================ -->
+    <section class="exp" id="experiences">
+      <div class="exp__head">
+        <p class="section__eyebrow reveal"><span>Experiences</span></p>
+        <h2 class="section__title reveal-stagger">Beyond the plate.</h2>
+      </div>
+
+      <div class="exp__list">
+        <article class="exp__item" data-cursor="view">
+          <div class="exp__media"><div class="exp__media-inner" data-speed="1.12">
+            <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?q=80&w=2070&auto=format&fit=crop" alt="Private dining room" />
+          </div></div>
+          <div class="exp__info">
+            <span class="exp__num">I</span>
+            <h3 class="exp__name">Private Dining</h3>
+            <p class="exp__desc">An intimate room for up to twelve, with a bespoke menu designed in conversation with our chef.</p>
+            <a href="#reservations" class="link-arrow" data-cursor="hover">Enquire <span>→</span></a>
+          </div>
+        </article>
+
+        <article class="exp__item exp__item--rev" data-cursor="view">
+          <div class="exp__media"><div class="exp__media-inner" data-speed="1.12">
+            <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?q=80&w=2074&auto=format&fit=crop" alt="Chef's table" />
+          </div></div>
+          <div class="exp__info">
+            <span class="exp__num">II</span>
+            <h3 class="exp__name">Chef's Table</h3>
+            <p class="exp__desc">A front-row seat to the kitchen's quiet choreography — fourteen courses served by the hands that made them.</p>
+            <a href="#reservations" class="link-arrow" data-cursor="hover">Enquire <span>→</span></a>
+          </div>
+        </article>
+
+        <article class="exp__item" data-cursor="view">
+          <div class="exp__media"><div class="exp__media-inner" data-speed="1.12">
+            <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?q=80&w=2072&auto=format&fit=crop" alt="Wine pairing" />
+          </div></div>
+          <div class="exp__info">
+            <span class="exp__num">III</span>
+            <h3 class="exp__name">Wine Pairing</h3>
+            <p class="exp__desc">A cellar nine hundred bottles deep, decanted course by course by our head sommelier.</p>
+            <a href="#reservations" class="link-arrow" data-cursor="hover">Enquire <span>→</span></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================ -->
+    <!-- AMBIENCE / GALLERY           -->
+    <!-- ============================ -->
+    <section class="gallery" id="ambience">
+      <div class="gallery__head">
+        <p class="section__eyebrow reveal"><span>Ambience</span></p>
+        <h2 class="section__title reveal-stagger">A room bathed in <em>light</em>.</h2>
+      </div>
+
+      <div class="gallery__grid">
+        <figure class="gallery__item g1" data-cursor="view"><img src="https://images.unsplash.com/photo-1592861956120-e524fc739696?q=80&w=2070&auto=format&fit=crop" alt="Dining room" /></figure>
+        <figure class="gallery__item g2" data-cursor="view"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=2070&auto=format&fit=crop" alt="Plated detail" /></figure>
+        <figure class="gallery__item g3" data-cursor="view"><img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?q=80&w=2070&auto=format&fit=crop" alt="Guests dining" /></figure>
+        <figure class="gallery__item g4" data-cursor="view"><img src="https://images.unsplash.com/photo-1424847651672-bf20a4b0982b?q=80&w=2070&auto=format&fit=crop" alt="Cocktail" /></figure>
+        <figure class="gallery__item g5" data-cursor="view"><img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?q=80&w=1974&auto=format&fit=crop" alt="Chef" /></figure>
+      </div>
+    </section>
+
+    <!-- ============================ -->
+    <!-- TESTIMONIALS                 -->
+    <!-- ============================ -->
+    <section class="quotes">
+      <div class="quotes__track" id="quotesTrack">
+        <blockquote class="quote">
+          <p>&ldquo;The closest thing to edible poetry I have ever encountered. Lumina does not serve dinner — it stages an evening.&rdquo;</p>
+          <cite>— The Continental Review</cite>
+        </blockquote>
+        <blockquote class="quote">
+          <p>&ldquo;Every course arrived like a held breath. Three hours vanished and I would have given it three more.&rdquo;</p>
+          <cite>— Vivienne L., Member since 2024</cite>
+        </blockquote>
+        <blockquote class="quote">
+          <p>&ldquo;Faultless from the first pour to the final gilded spoonful. The standard against which others are now measured.&rdquo;</p>
+          <cite>— Gastronome Quarterly</cite>
+        </blockquote>
+      </div>
+      <div class="quotes__dots" id="quotesDots"></div>
+    </section>
+
+    <!-- ============================ -->
+    <!-- RESERVATIONS                 -->
+    <!-- ============================ -->
+    <section class="reserve" id="reservations">
+      <div class="reserve__inner">
+        <div class="reserve__intro">
+          <p class="section__eyebrow reveal"><span>Reservations</span></p>
+          <h2 class="section__title reveal-stagger">Reserve your <em>evening</em>.</h2>
+          <p class="reserve__note reveal"><span>
+            We accept a limited number of guests each night to preserve the intimacy of the
+            experience. Bookings open sixty days in advance.
+          </span></p>
+          <ul class="reserve__meta reveal">
+            <li><span>Hours</span> Tue – Sun · 18:00 – 23:00</li>
+            <li><span>Location</span> 12 Lantern Court, London</li>
+            <li><span>Enquiries</span> +44 20 7946 0123</li>
+          </ul>
+        </div>
+
+        <!-- Replace action with your Formspree endpoint, e.g. https://formspree.io/f/yourid -->
+        <form class="reserve__form" id="reserveForm" action="https://formspree.io/f/yourid" method="POST">
+          <div class="field">
+            <input type="text" name="name" id="r-name" required placeholder=" " />
+            <label for="r-name">Full Name</label>
+          </div>
+          <div class="field">
+            <input type="email" name="email" id="r-email" required placeholder=" " />
+            <label for="r-email">Email Address</label>
+          </div>
+          <div class="field field--half">
+            <input type="date" name="date" id="r-date" required placeholder=" " />
+            <label for="r-date" class="label--static">Date</label>
+          </div>
+          <div class="field field--half">
+            <select name="guests" id="r-guests" required>
+              <option value="" disabled selected></option>
+              <option>1 Guest</option><option>2 Guests</option><option>3 Guests</option>
+              <option>4 Guests</option><option>5 Guests</option><option>6 Guests</option>
+              <option>7+ Guests</option>
+            </select>
+            <label for="r-guests" class="label--static">Guests</label>
+          </div>
+          <div class="field">
+            <textarea name="message" id="r-message" rows="3" placeholder=" "></textarea>
+            <label for="r-message">Special Requests (optional)</label>
+          </div>
+          <button type="submit" class="btn btn--gold btn--full" data-cursor="hover">
+            <span>Request Reservation</span>
+          </button>
+          <p class="reserve__status" id="reserveStatus" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- ============================ -->
+    <!-- FOOTER / CONTACT             -->
+    <!-- ============================ -->
+    <footer class="footer" id="contact">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <h2 class="footer__logo">Lumina<span>.</span></h2>
+          <p>An Extraordinary Culinary Journey.</p>
+        </div>
+
+        <div class="footer__cols">
+          <div class="footer__col">
+            <h4>Visit</h4>
+            <p>12 Lantern Court<br />London EC1 4QR</p>
+          </div>
+          <div class="footer__col">
+            <h4>Contact</h4>
+            <p><a href="tel:+442079460123" data-cursor="hover">+44 20 7946 0123</a><br />
+               <a href="mailto:hello@lumina.dining" data-cursor="hover">hello@lumina.dining</a></p>
+          </div>
+          <div class="footer__col">
+            <h4>Follow</h4>
+            <p><a href="#" data-cursor="hover">Instagram</a><br />
+               <a href="#" data-cursor="hover">Journal</a><br />
+               <a href="#" data-cursor="hover">Newsletter</a></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <span>© 2026 Lumina Dining. All rights reserved.</span>
+        <span>Crafted with light.</span>
+      </div>
+
+      <div class="footer__wordmark" aria-hidden="true">LUMINA</div>
+    </footer>
+
+  </main>
+
+  <!-- ============================ -->
+  <!-- SCRIPTS                      -->
+  <!-- ============================ -->
+  <!-- GSAP 3 + ScrollTrigger via CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
+
+  <!-- WebGL fluid simulation (self-contained, no external dep) -->
+  <script src="js/fluid.js"></script>
+  <!-- Site interactions, GSAP timelines, ScrollTrigger -->
+  <script src="js/main.js"></script>
+</body>
+</html>
